@@ -32,6 +32,8 @@ function manifest(target) {
     m.optional_host_permissions = ['<all_urls>'];
     m.browser_specific_settings = {
       gecko: { id: 'fasttab@jeremywrnr', strict_min_version: '140.0', data_collection_permissions: { required: ['none'] } },
+      // Firefox for Android only supports data_collection_permissions from 142; AMO warns otherwise.
+      gecko_android: { strict_min_version: '142.0' },
     };
   }
   return m;
