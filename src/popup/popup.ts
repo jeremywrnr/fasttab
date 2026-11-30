@@ -280,7 +280,21 @@ $q.addEventListener('input', () => {
   });
 });
 
-$q.addEventListener('keydown', (e) => {
+// Safari ignores focus() inside a cross-origin frame until the user has
+// interacted with it, and the overlay frame is always cross-origin to its page.
+// The frame itself does get keyboard focus from the page, so the first key
+// lands on <body>: move focus to the input then (a keypress counts as
+// interaction, and the typed character follows it into the input). Keys are
+// handled on the document so that first key (↵, Esc, ↓) still acts.
+window.addEventListener(
+  'keydown',
+  () => {
+    if (document.activeElement !== $q) $q.focus();
+  },
+  true,
+);
+
+document.addEventListener('keydown', (e) => {
   if (toggleKey?.(e)) {
     e.preventDefault();
     dismiss();
@@ -423,6 +437,7 @@ if (overlayApi) {
 }
 
 // The overlay frame gets focus from the page after it loads; hand it to the input.
+// (Safari refuses until the first keypress; see the keydown capture above.)
 window.addEventListener('focus', () => $q.focus());
 window.focus();
 $q.focus();
