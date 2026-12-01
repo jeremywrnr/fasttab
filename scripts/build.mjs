@@ -26,6 +26,8 @@ function manifest(target) {
     m.permissions = m.permissions.filter((p) => !['tabGroups', 'sessions', 'bookmarks', 'history'].includes(p));
     m.browser_specific_settings = { safari: { strict_min_version: '17.0' } };
     delete m.options_ui.open_in_tab; // Safari ignores it and warns
+    // Xcode's converter scales the largest icon to every app-icon size (up to 1024 px); give it that size.
+    m.icons['1024'] = 'icons/1024.png';
   } else {
     m.background = { scripts: ['background.js'] };
     // Opt-in "capture the shortcut on every page" (options page) asks for this at that moment.
@@ -41,12 +43,13 @@ function manifest(target) {
 
 function writeStatic(target, out) {
   mkdirSync(join(out, 'icons'), { recursive: true });
-  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest(target), null, 2));
+  const m = manifest(target);
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(m, null, 2));
   const css = readFileSync(join(root, 'src/popup/popup.css'), 'utf8');
   const html = readFileSync(join(root, 'src/popup/popup.html'), 'utf8').replace('/*INLINE_CSS*/', css);
   writeFileSync(join(out, 'popup.html'), html);
   writeFileSync(join(out, 'welcome.html'), readFileSync(join(root, 'src/welcome/welcome.html'), 'utf8'));
-  for (const [size, png] of makeIcons()) writeFileSync(join(out, 'icons', `${size}.png`), png);
+  for (const [size, png] of makeIcons(Object.keys(m.icons).map(Number))) writeFileSync(join(out, 'icons', `${size}.png`), png);
 }
 
 const staticPlugin = (target, out) => ({
