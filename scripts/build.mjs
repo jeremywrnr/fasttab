@@ -6,7 +6,7 @@ import * as esbuild from 'esbuild';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeIcons } from './icons.mjs';
+import { icon } from './icons.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -42,14 +42,11 @@ function manifest(target) {
 }
 
 function writeStatic(target, out) {
-  mkdirSync(join(out, 'icons'), { recursive: true });
-  const m = manifest(target);
-  writeFileSync(join(out, 'manifest.json'), JSON.stringify(m, null, 2));
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest(target), null, 2));
   const css = readFileSync(join(root, 'src/popup/popup.css'), 'utf8');
   const html = readFileSync(join(root, 'src/popup/popup.html'), 'utf8').replace('/*INLINE_CSS*/', css);
   writeFileSync(join(out, 'popup.html'), html);
   writeFileSync(join(out, 'welcome.html'), readFileSync(join(root, 'src/welcome/welcome.html'), 'utf8'));
-  for (const [size, png] of makeIcons(Object.keys(m.icons).map(Number))) writeFileSync(join(out, 'icons', `${size}.png`), png);
 }
 
 const staticPlugin = (target, out) => ({
@@ -62,6 +59,10 @@ const staticPlugin = (target, out) => ({
 for (const target of targets) {
   const out = join(root, 'dist', target);
   rmSync(out, { recursive: true, force: true });
+  // Every size the manifest names, drawn once per run (they never change, so not on each watch rebuild).
+  const m = manifest(target);
+  mkdirSync(join(out, 'icons'), { recursive: true });
+  for (const s of new Set([...Object.keys(m.icons), ...Object.keys(m.action.default_icon)])) writeFileSync(join(out, 'icons', `${s}.png`), icon(Number(s)));
   const opts = {
     entryPoints: { background: join(root, 'src/background/index.ts'), popup: join(root, 'src/popup/popup.ts'), welcome: join(root, 'src/welcome/welcome.ts'), hotkey: join(root, 'src/hotkey/hotkey.ts') },
     outdir: out,

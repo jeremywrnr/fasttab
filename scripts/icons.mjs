@@ -26,7 +26,7 @@ function chunk(type, data) {
 // them crisp at toolbar sizes.
 const SS = 4;
 
-function icon(size) {
+export function icon(size) {
   const px = Buffer.alloc(size * (size * 4 + 1));
   const r = size * 0.22;
   const inRounded = (x, y) => {
@@ -70,14 +70,4 @@ function icon(size) {
     chunk('IDAT', deflateSync(px)),
     chunk('IEND', Buffer.alloc(0)),
   ]);
-}
-
-// Watch mode rebuilds on every change; draw each size once per process.
-const cache = new Map();
-
-export function makeIcons(sizes) {
-  return sizes.map((s) => {
-    if (!cache.has(s)) cache.set(s, icon(s));
-    return [s, cache.get(s)];
-  });
 }
