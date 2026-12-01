@@ -74,7 +74,7 @@ run-chrome: (build "chrome")
 # Build the Safari app and open it so Safari registers the extension
 run-safari: package-safari
     open dist/fasttab-safari.app
-    @echo "Safari: Develop → Allow Unsigned Extensions, then Settings → Extensions → fasttab"
+    @echo "Safari: Settings → Developer → Allow unsigned extensions, then Settings → Extensions → fasttab"
 
 # Build dist/harness.js: the real popup with a mocked browser API and N fake tabs, to evaluate in any about:blank page
 harness tabs="2000": (build "chrome")

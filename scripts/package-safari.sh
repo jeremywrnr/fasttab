@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Wrap dist/safari in the macOS container app Safari needs, build it, and
-# zip the .app. Ad-hoc signed: run it locally with Safari → Develop →
-# "Allow Unsigned Extensions" (resets each Safari launch). Set TEAM_ID to sign
+# zip the .app. Ad-hoc signed: run it locally with Safari Settings → Developer →
+# "Allow unsigned extensions" (resets each Safari launch). Set TEAM_ID to sign
 # with your Apple Developer team for a build that loads without that.
 set -euo pipefail
 cd "$(dirname "$0")/.."

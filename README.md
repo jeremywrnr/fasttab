@@ -17,9 +17,9 @@ just package    # fasttab-chrome.zip, fasttab-firefox.zip, fasttab-safari.zip (+
 | --- | --- | --- |
 | **Firefox** | `about:debugging` → This Firefox → Load Temporary Add-on → `dist/firefox/manifest.json` (or `just firefox-dev` for your own Firefox, `just run-firefox` for a throwaway one) | `fasttab-firefox.zip` for addons.mozilla.org, or `just sign-firefox` to install permanently |
 | **Chrome** | `chrome://extensions` → Developer mode → Load unpacked → `dist/chrome` | `fasttab-chrome.zip` is what the Chrome Web Store upload takes |
-| **Safari** (macOS, needs Xcode) | Open `dist/fasttab-safari.app` once. Then in Safari: Settings → Advanced → turn on "Show features for web developers", choose Develop → Allow Unsigned Extensions, and enable fasttab under Settings → Extensions. | `just package-safari` builds an ad-hoc-signed app via `safari-web-extension-converter`. `TEAM_ID=<team> just package-safari` signs it with your Apple Developer team so it loads without the unsigned-extensions switch. |
+| **Safari** (macOS, needs Xcode) | Open `dist/fasttab-safari.app` once. Then in Safari: Settings → Advanced → turn on "Show features for web developers", check "Allow unsigned extensions" under Settings → Developer (Safari turns it off again each time it quits), and enable fasttab under Settings → Extensions. | `just package-safari` builds an ad-hoc-signed app via `safari-web-extension-converter`. `TEAM_ID=<team> just package-safari` signs it with your Apple Developer team so it loads without the unsigned-extensions switch. |
 
-Safari has no tab groups, recently-closed, bookmarks or history APIs, so the Safari build searches open tabs only. It also has no settings page for extension shortcuts, so ⌃K is fixed there.
+Safari has no tab groups, recently-closed, bookmarks or history APIs, so the Safari build searches open tabs only. Its shortcut is ⌃K too, and you can change it under Settings → Extensions → fasttab → Shortcuts (checked on Safari 27.3).
 
 ## Shortcut
 
@@ -27,7 +27,7 @@ The default is **⌃K** on macOS and **Alt+K** on Windows/Linux, in both Chrome 
 
 **Sites that grab the shortcut (Firefox).** Some pages handle the key themselves and stop it before the browser sees it. In Google Docs, ⌃K deletes to the end of the line, and Firefox gives you no setting to stop that for extension shortcuts. fasttab's options page has an opt-in **Capture the shortcut on every page** switch. It asks for access to all websites, then adds a tiny listener to every page and frame at load. The listener catches only the fasttab shortcut, before the site's own code runs, and opens fasttab. With the switch off, nothing runs in pages until you press the shortcut.
 
-You can change the key at `chrome://extensions/shortcuts` (in Firefox, `about:addons` → Manage Extension Shortcuts). Chrome won't let an extension claim **⌘P** as its default, but a ⌘P you set there does take priority over Print, which was checked on Chrome 156.
+You can change the key at `chrome://extensions/shortcuts` (in Firefox, `about:addons` → Manage Extension Shortcuts; in Safari, Settings → Extensions → fasttab → Shortcuts). Chrome won't let an extension claim **⌘P** as its default, but a ⌘P you set there does take priority over Print, which was checked on Chrome 156.
 
 ## Using it
 

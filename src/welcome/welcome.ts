@@ -19,7 +19,7 @@ function showKey(sc: string): void {
 
 $('why').textContent = `The default is ${DEFAULT}. If another extension already holds it or you'd like a different key, change it in the browser's shortcut settings:`;
 const steps = __SAFARI__
-  ? ['Safari has no setting for extension shortcuts, so fasttab always uses ⌃K there. You can also click the fasttab button in the toolbar.']
+  ? ['Open Safari Settings → Extensions and select fasttab.', 'Under Shortcuts, click the box next to “Open fasttab”.', 'Press the keys you want.']
   : __FIREFOX__
   ? ['Click “Change shortcut” (about:addons → ⚙ → Manage Extension Shortcuts).', 'Find fasttab and click its shortcut box.', 'Press the keys you want.']
   : ['Click “Change shortcut”.', 'Find fasttab → “Open fasttab” and click the pencil.', 'Press the keys you want (⌘P works, and wins over Print).'];
